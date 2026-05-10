@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AMBASSADORS EDUCATIONAL COMPLEX - Professional School Management System for Cameroon secondary schools">
+    <meta name="keywords" content="school management, student enrollment, attendance tracking, fee collection, salary management, Cameroon education">
+    <meta name="author" content="Ambassadors Educational Complex Yaounde">
+    <meta property="og:title" content="AMBASSADORS SMS - School Management System">
+    <meta property="og:description" content="Comprehensive school management system for Cameroon secondary schools">
+    <meta property="og:type" content="website">
+    <title>AMBASSADORS SMS - School Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0091da;
+            --light-blue: #87ceeb;
+            --sky-blue: #e0f4ff;
+            --white: #ffffff;
+            --dark-text: #1a1a1a;
+            --light-gray: #f5f5f5;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background: var(--white);
+        }
+
+        /* HEADER/NAVIGATION */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0077b6 100%);
+            color: var(--white);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 145, 218, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--white);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--sky-blue) 0%, var(--white) 100%);
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #0077b6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 145, 218, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--sky-blue);
+        }
+
+        /* FEATURES SECTION */
+        .features {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            color: var(--primary-blue);
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: 700;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 145, 218, 0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 145, 218, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* SPECS SECTION */
+        .specs {
+            background: var(--light-gray);
+            padding: 80px 20px;
+        }
+
+        .specs-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .spec-item {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .spec-number {
+            font-size: 32px;
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .spec-label {
+            color: #666;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* MODULES SECTION */
+        .modules {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .module-box {
+            background: linear-gradient(135deg, var(--sky-blue) 0%, var(--white) 100%);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-blue);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .module-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 145, 218, 0.2);
+        }
+
+        .module-box h4 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .module-box p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* SCREENSHOTS SECTION */
+        .screenshots {
+            background: var(--light-gray);
+            padding: 80px 20px;
+        }
+
+        .screenshots-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .screenshot-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .screenshot {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .screenshot:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .screenshot-placeholder {
+            background: linear-gradient(135deg, var(--sky-blue) 0%, var(--light-blue) 100%);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 14px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .screenshot-label {
+            padding: 16px;
+            color: var(--primary-blue);
+            font-weight: 600;
+            text-align: center;
+            border-top: 1px solid #ddd;
+        }
+
+        /* REQUIREMENTS SECTION */
+        .requirements {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .req-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .req-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 145, 218, 0.1);
+        }
+
+        .req-card h4 {
+            color: var(--primary-blue);
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .req-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .req-card li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            color: #666;
+        }
+
+        .req-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        /* INSTALLATION SECTION */
+        .installation {
+            background: var(--light-gray);
+            padding: 80px 20px;
+        }
+
+        .installation-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .step {
+            background: var(--white);
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary-blue);
+            border-radius: 4px;
+        }
+
+        .step h4 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0077b6 100%);
+            color: var(--white);
+            padding: 60px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* BADGES */
+        .badge {
+            display: inline-block;
+            background: var(--sky-blue);
+            color: var(--primary-blue);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 5px 5px 5px 0;
+        }
+
+        .badge.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo">🎓 AMBASSADORS SMS</a>
+            <nav>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#modules">Modules</a></li>
+                    <li><a href="#requirements">Requirements</a></li>
+                    <li><a href="#installation">Installation</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>AMBASSADORS EDUCATIONAL COMPLEX</h1>
+            <p>Professional School Management System for Cameroon Secondary Schools</p>
+            <p style="font-size: 16px; color: #888;">Comprehensive solution for student enrollment, attendance tracking, academic results, fee collection, and teacher salary management with automatic absence-based deductions</p>
+            <div class="cta-buttons">
+                <a href="school_management_system.html" class="btn btn-primary">Launch Application</a>
+                <a href="https://github.com/yourusername/ambassadors-sms" class="btn btn-secondary">View on GitHub</a>
+            </div>
+            <div style="margin-top: 30px;">
+                <span class="badge success">✓ Production Ready</span>
+                <span class="badge success">✓ Open Source</span>
+                <span class="badge warning">🇨🇲 Cameroon Built</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+        <h2 class="section-title">Key Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Dashboard Overview</h3>
+                <p>Real-time statistics, KPI cards, and recent activities tracking with quick access to all operations.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✓</div>
+                <h3>Attendance Tracking</h3>
+                <p>Mark and monitor student and teacher attendance with automatic percentage calculations and reports.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Student Enrollment</h3>
+                <p>Register students from Form 1 to Upper 6 with support for multiple specializations (Science, Arts, Commercial).</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Academic Results</h3>
+                <p>Enter exam results, track performance, generate transcripts, and analyze academic progress by term.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <h3>Fee Management</h3>
+                <p>Record payments, track outstanding balances, identify delinquent accounts, and generate financial reports.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Teachers Management</h3>
+                <p>Maintain teacher profiles, qualifications, assignments, and track performance with attendance monitoring.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Salary Processing</h3>
+                <p>Automated monthly salary calculation with automatic 1% deduction per day of absence (max 5% monthly).</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>Comprehensive Reports</h3>
+                <p>Generate attendance, academic, financial, and payroll reports in PDF format for management review.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Professional Design</h3>
+                <p>Clean, intuitive interface with school colors (skyblue and white) optimized for all devices.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIFICATIONS SECTION -->
+    <section class="specs">
+        <div class="specs-content">
+            <h2 class="section-title">System Specifications</h2>
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <div class="spec-number">1,245+</div>
+                    <div class="spec-label">Students Supported</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-number">87</div>
+                    <div class="spec-label">Teachers Management</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-number">9</div>
+                    <div class="spec-label">Class Levels</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-number">6</div>
+                    <div class="spec-label">Main Modules</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-number">&lt;2s</div>
+                    <div class="spec-label">Load Time</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-number">0</div>
+                    <div class="spec-label">Dependencies</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULES SECTION -->
+    <section class="modules" id="modules">
+        <h2 class="section-title">Main Modules</h2>
+        <div class="modules-grid">
+            <div class="module-box">
+                <h4>📊 Dashboard</h4>
+                <p>Overview of school operations with KPI cards and recent activities.</p>
+            </div>
+            <div class="module-box">
+                <h4>✓ Attendance</h4>
+                <p>Mark and track student and teacher attendance with analytics.</p>
+            </div>
+            <div class="module-box">
+                <h4>📝 Enrollment</h4>
+                <p>Student registration and class management system.</p>
+            </div>
+            <div class="module-box">
+                <h4>📈 Results</h4>
+                <p>Academic performance tracking and transcript generation.</p>
+            </div>
+            <div class="module-box">
+                <h4>💳 Fees</h4>
+                <p>Payment tracking and financial management system.</p>
+            </div>
+            <div class="module-box">
+                <h4>👨‍🏫 Teachers</h4>
+                <p>Teacher profiles, qualifications, and assignments management.</p>
+            </div>
+            <div class="module-box">
+                <h4>💰 Salaries</h4>
+                <p>Automatic salary processing with absence-based deductions.</p>
+            </div>
+            <div class="module-box">
+                <h4>📄 Reports</h4>
+                <p>Comprehensive management reports in PDF format.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREENSHOTS SECTION -->
+    <section class="screenshots">
+        <div class="screenshots-content">
+            <h2 class="section-title">User Interface</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 40px;">Clean, intuitive interface designed for school administrators</p>
+            <div class="screenshot-gallery">
+                <div class="screenshot">
+                    <div class="screenshot-placeholder">Dashboard Overview</div>
+                    <div class="screenshot-label">Dashboard</div>
+                </div>
+                <div class="screenshot">
+                    <div class="screenshot-placeholder">Attendance Management</div>
+                    <div class="screenshot-label">Attendance Module</div>
+                </div>
+                <div class="screenshot">
+                    <div class="screenshot-placeholder">Student Enrollment</div>
+                    <div class="screenshot-label">Enrollment System</div>
+                </div>
+                <div class="screenshot">
+                    <div class="screenshot-placeholder">Fee Management</div>
+                    <div class="screenshot-label">Fee Tracking</div>
+                </div>
+                <div class="screenshot">
+                    <div class="screenshot-placeholder">Salary Processing</div>
+                    <div class="screenshot-label">Salary Management</div>
+                </div>
+                <div class="screenshot">
+                    <div class="screenshot-placeholder">Reports Generation</div>
+                    <div class="screenshot-label">Reports Module</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REQUIREMENTS SECTION -->
+    <section class="requirements" id="requirements">
+        <h2 class="section-title">System Requirements</h2>
+        <div class="req-grid">
+            <div class="req-card">
+                <h4>📱 Browser Support</h4>
+                <ul>
+                    <li>Chrome 90+</li>
+                    <li>Firefox 88+</li>
+                    <li>Safari 14+</li>
+                    <li>Edge 90+</li>
+                    <li>Mobile Browsers</li>
+                </ul>
+            </div>
+            <div class="req-card">
+                <h4>💻 Operating Systems</h4>
+                <ul>
+                    <li>Windows XP and above</li>
+                    <li>macOS 10.14+</li>
+                    <li>Linux (all distributions)</li>
+                    <li>iOS 12+</li>
+                    <li>Android 5.0+</li>
+                </ul>
+            </div>
+            <div class="req-card">
+                <h4>⚙️ Hardware</h4>
+                <ul>
+                    <li>RAM: 2GB minimum (4GB recommended)</li>
+                    <li>Storage: 500MB</li>
+                    <li>Processor: Any modern processor</li>
+                    <li>Internet: 5Mbps or higher</li>
+                    <li>Screen: 1366x768 or higher</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTALLATION SECTION -->
+    <section class="installation" id="installation">
+        <div class="installation-content">
+            <h2 class="section-title">Quick Installation</h2>
+
+            <div class="step">
+                <h4>Option 1: GitHub Pages (Recommended)</h4>
+                <p>Deploy directly to GitHub Pages for free hosting:</p>
+                <div class="code-block">git clone https://github.com/yourusername/ambassadors-sms.git
+cd ambassadors-sms
+# Push to your repository and enable GitHub Pages in settings</div>
+            </div>
+
+            <div class="step">
+                <h4>Option 2: Local Installation</h4>
+                <p>Run on your local machine:</p>
+                <div class="code-block"># Using Python 3
+python -m http.server 8000
+
+# Using Node.js
+npm install -g http-server
+http-server</div>
+                <p>Then open: <strong>http://localhost:8000</strong></p>
+            </div>
+
+            <div class="step">
+                <h4>Option 3: Web Server Deployment</h4>
+                <p>Upload to any web server (FTP/File Manager):</p>
+                <div class="code-block"># Upload school_management_system.html to your web server
+# Access via: https://yourdomain.com/school_management_system.html</div>
+            </div>
+
+            <div class="step">
+                <h4>Option 4: Docker</h4>
+                <p>Deploy using Docker:</p>
+                <div class="code-block">docker pull nginx:latest
+docker run -p 80:80 -v ./school_management_system.html:/usr/share/nginx/html/index.html nginx</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="school_management_system.html">Launch App</a></li>
+                    <li><a href="README.md">Documentation</a></li>
+                    <li><a href="CONTRIBUTING.md">Contributing</a></li>
+                    <li><a href="LICENSE">License</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="https://github.com/yourusername/ambassadors-sms">GitHub Repository</a></li>
+                    <li><a href="https://github.com/yourusername/ambassadors-sms/issues">Report Issues</a></li>
+                    <li><a href="https://github.com/yourusername/ambassadors-sms/discussions">Discussions</a></li>
+                    <li><a href="CHANGELOG.md">Changelog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="mailto:support@ambassadorseducational.cm">Email Support</a></li>
+                    <li><a href="tel:+237XXXXXXXXX">Phone Support</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Troubleshooting</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">About School</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Website</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AMBASSADORS EDUCATIONAL COMPLEX YAOUNDE. All rights reserved.</p>
+            <p>Made with ❤️ for education in Cameroon | <a href="LICENSE" style="color: rgba(255,255,255,0.8); text-decoration: underline;">MIT License</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Scroll effect for header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 0) {
+                header.style.boxShadow = '0 4px 12px rgba(0, 145, 218, 0.2)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 145, 218, 0.2)';
+            }
+        });
+    </script>
+</body>
+</html>
